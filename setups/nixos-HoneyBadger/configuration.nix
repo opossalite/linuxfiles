@@ -152,6 +152,8 @@
     config.common.default = "*";
   };
 
+  #environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+
   # configure flatpak
   # example of freezing one app to a specific commit:
   # packages = [
@@ -185,18 +187,17 @@
     bat
     duf
     fastfetch
+    fzf
     gcc
     git
     go
     gparted
     htop
-    kdePackages.ark
-    kdePackages.dolphin
-    kdePackages.plasma-integration   # provides the "kde" platform theme
     kitty
     neovim
     noctalia
     nodejs
+    ouch
     python3
     satty
     trash-cli
@@ -205,6 +206,8 @@
     xwayland-satellite
     pkgs-unstable.yazi #waiting for 26.9.1 for drag and drop
     unzip
+    zip
+    zoxide
 
     cowsay
     cmatrix
