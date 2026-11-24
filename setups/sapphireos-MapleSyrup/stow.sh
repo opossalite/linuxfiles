@@ -18,3 +18,4 @@ if [ -n "$unfolded" ]; then
 fi
 
 stow -v "${STOW_ARGS[@]}"
+echo "Stowed successfully."
