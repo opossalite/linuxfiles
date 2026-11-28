@@ -32,7 +32,8 @@ get-venv() {
 precmd() {
     #PROMPT="%B%F{15}%n%F{10}@%m%F{15}:%F{12}$(dir_abbrev $PWD)%F{15}$%b%f "
     #PROMPT="$(get-venv)%F{10}%n%F{15}@%m %F{10}$(dir_abbrev $PWD)%F{15}>%f "
-    PROMPT="$(get-venv)%F{12}%n%F{15}@%m %F{12}$(dir_abbrev $PWD)%F{15}>%f "
+    #PROMPT="$(get-venv)%F{12}%n%F{15}@%m %F{12}$(dir_abbrev $PWD)%F{15}>%f "
+    PROMPT="$(python3 ~/.zsh/scripts/prompt.py "$PWD")"
 }
 
 # bindings

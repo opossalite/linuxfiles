@@ -1,0 +1,11 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+density = "comfortable"
+miller_column_width = 407
+preview_width = 266
+remember_folder_views = true
+show_hidden = true
+single_click_location_edit = true
+view_mode = "miller"

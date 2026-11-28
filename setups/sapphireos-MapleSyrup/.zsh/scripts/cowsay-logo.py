@@ -16,8 +16,17 @@ COLOR_CODE_PATTERN = re.compile(r'\x1b\[[0-9;]*m') #identify a color code to rem
 KERNEL_LINE_PATTERN = re.compile(r'((?:\x1b\[[0-9;]*m)*)Kernel')  #color codes right before the kernel line
 
 
+def in_container() -> bool:
+    # distrobox sets CONTAINER_ID; podman/docker create these marker files
+    return (
+        bool(os.environ.get("CONTAINER_ID"))
+        or os.path.exists("/run/.containerenv")
+        or os.path.exists("/.dockerenv")
+    )
+
+
 # retrieve a random quote for cowsay to say
-with open(os.path.expanduser("~/Projects/psilocybin/linuxfiles/documents/cowsay-list.txt")) as file:
+with open(os.path.expanduser("~/Projects/linuxfiles/documents/cowsay-list.txt")) as file:
     quote = random.choice(file.read().splitlines())
 
 # run both commands at the same time instead of one after the other
@@ -33,12 +42,14 @@ kernel_line_end = fastfetch_raw.find('\n', kernel_match.end()) # type: ignore
 logo_raw = CURSOR_MOVEMENT_PATTERN.sub('', fastfetch_raw[:kernel_match.start()] + fastfetch_raw[fastfetch_raw.find('\n', kernel_match.end()):]).rstrip() # type: ignore
 fastfetch_logo, colorless_logo = logo_raw.splitlines(), COLOR_CODE_PATTERN.sub('', logo_raw).splitlines()
 os_name = platform.freedesktop_os_release()["PRETTY_NAME"]
+container_text = "*In a container!*" if in_container() else ""
 
 # make both blocks the same height by padding the cowsay, and insert os info lines
 cowsay_padding = abs(len(cowsay_lines) - len(fastfetch_logo))
 cowsay_lines = [""] * (len(fastfetch_logo) - len(cowsay_lines)) + cowsay_lines
 cowsay_lines[cowsay_padding // 2 - 1] = fastfetch_color + "You are now using:"
 cowsay_lines[cowsay_padding // 2] = os_name + "!"
+cowsay_lines[cowsay_padding // 2 + 1] = fastfetch_color + container_text
 
 logo_max_width = max(map(len, colorless_logo)) #used to make the logo uniformly wide
 for logo_line, colorless_line, cowsay_line in zip(fastfetch_logo, colorless_logo, cowsay_lines):
