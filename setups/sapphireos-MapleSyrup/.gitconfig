@@ -1,8 +1,8 @@
 [user]
     useConfigOnly = true
 
-[includeIf "gitdir:~/Projects/psilocybin/"]
+[includeIf "gitdir:~/Projects/"]
     path = ~/.gitconfig-psilocybin
 
-[includeIf "gitdir:~/Projects/mescaline/"]
+[includeIf "gitdir:~/Work"]
     path = ~/.gitconfig-mescaline

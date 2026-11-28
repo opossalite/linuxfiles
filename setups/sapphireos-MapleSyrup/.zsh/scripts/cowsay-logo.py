@@ -17,21 +17,20 @@ KERNEL_LINE_PATTERN = re.compile(r'((?:\x1b\[[0-9;]*m)*)Kernel')  #color codes r
 
 
 # retrieve a random quote for cowsay to say
-with open(os.path.expanduser("~/gits/linuxfiles/documents/cowsay-list.txt")) as file:
+with open(os.path.expanduser("~/Projects/psilocybin/linuxfiles/documents/cowsay-list.txt")) as file:
     quote = random.choice(file.read().splitlines())
 
 # run both commands at the same time instead of one after the other
 with ThreadPoolExecutor() as pool:
-    fastfetch_job = pool.submit(fastrun, ["fastfetch", "--logo-color-2", "000000", "--structure", "kernel", "--pipe", "false"])
+    fastfetch_job = pool.submit(fastrun, ["fastfetch", "--structure", "kernel", "--pipe", "false"])
     cowsay_job = pool.submit(fastrun, ["cowsay", quote])
     fastfetch_raw, cowsay_lines = fastfetch_job.result(), cowsay_job.result().splitlines()
 
 # the kernel line comes after the logo in the output, so split there
 kernel_match = KERNEL_LINE_PATTERN.search(fastfetch_raw)
 fastfetch_color = kernel_match.group(1) # type: ignore
-logo_raw = CURSOR_MOVEMENT_PATTERN.sub('', fastfetch_raw[:kernel_match.start()]).rstrip() # type: ignore
-
-#cowsay_lines = fastrun(["cowsay", quote]).splitlines()
+kernel_line_end = fastfetch_raw.find('\n', kernel_match.end()) # type: ignore
+logo_raw = CURSOR_MOVEMENT_PATTERN.sub('', fastfetch_raw[:kernel_match.start()] + fastfetch_raw[fastfetch_raw.find('\n', kernel_match.end()):]).rstrip() # type: ignore
 fastfetch_logo, colorless_logo = logo_raw.splitlines(), COLOR_CODE_PATTERN.sub('', logo_raw).splitlines()
 os_name = platform.freedesktop_os_release()["PRETTY_NAME"]
 
