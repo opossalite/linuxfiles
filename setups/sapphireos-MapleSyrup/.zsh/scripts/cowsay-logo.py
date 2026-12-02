@@ -6,6 +6,12 @@ from concurrent.futures import ThreadPoolExecutor
 from common import fastrun
 
 
+def term_width(default=80):
+    try:
+        return int(os.environ["COLUMNS"])
+    except (KeyError, ValueError):
+        return default
+
 # variables
 HORIZONTAL_SPACING = "      " #between the logo and the cowsay
 RESET_COLOR = "\x1b[0m" #ansi code; to ensure the logo color doesn't bleed into the cowsay
@@ -32,7 +38,7 @@ with open(os.path.expanduser("~/Projects/linuxfiles/documents/cowsay-list.txt"))
 # run both commands at the same time instead of one after the other
 with ThreadPoolExecutor() as pool:
     fastfetch_job = pool.submit(fastrun, ["fastfetch", "--structure", "kernel", "--pipe", "false"])
-    cowsay_job = pool.submit(fastrun, ["cowsay", quote])
+    cowsay_job = pool.submit(fastrun, ["cowsay", "-W", str(max(10, term_width() - 40)), quote])
     fastfetch_raw, cowsay_lines = fastfetch_job.result(), cowsay_job.result().splitlines()
 
 # the kernel line comes after the logo in the output, so split there
@@ -41,6 +47,15 @@ fastfetch_color = kernel_match.group(1) # type: ignore
 kernel_line_end = fastfetch_raw.find('\n', kernel_match.end()) # type: ignore
 logo_raw = CURSOR_MOVEMENT_PATTERN.sub('', fastfetch_raw[:kernel_match.start()] + fastfetch_raw[fastfetch_raw.find('\n', kernel_match.end()):]).rstrip() # type: ignore
 fastfetch_logo, colorless_logo = logo_raw.splitlines(), COLOR_CODE_PATTERN.sub('', logo_raw).splitlines()
+logo_max_width = max(map(len, colorless_logo)) #used to make the logo uniformly wide
+
+# space left for the cowsay once the logo and spacing are accounted for
+available = term_width() - logo_max_width - len(HORIZONTAL_SPACING)
+if max(map(len, cowsay_lines), default=0) > available:
+    # -W wraps the text, but the balloon adds 4 more columns ("< " and " >")
+    balloon_width = max(10, available - 4)
+    cowsay_lines = fastrun(["cowsay", "-W", str(balloon_width), quote]).splitlines()
+
 os_name = platform.freedesktop_os_release()["PRETTY_NAME"]
 container_text = "*In a container!*" if in_container() else ""
 
@@ -51,7 +66,6 @@ cowsay_lines[cowsay_padding // 2 - 1] = fastfetch_color + "You are now using:"
 cowsay_lines[cowsay_padding // 2] = os_name + "!"
 cowsay_lines[cowsay_padding // 2 + 1] = fastfetch_color + container_text
 
-logo_max_width = max(map(len, colorless_logo)) #used to make the logo uniformly wide
 for logo_line, colorless_line, cowsay_line in zip(fastfetch_logo, colorless_logo, cowsay_lines):
     padding = " " * (logo_max_width - len(colorless_line))
     print(logo_line + RESET_COLOR + padding + HORIZONTAL_SPACING + cowsay_line)

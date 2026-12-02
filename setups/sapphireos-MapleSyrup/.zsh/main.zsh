@@ -26,7 +26,8 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 # prompt
-get-venv() {
+zmodload zsh/datetime
+get-venv() { #currently unused
     [[ -n "$VIRTUAL_ENV" ]] && echo "($(basename $VIRTUAL_ENV)) "
 }
 precmd() {
@@ -35,6 +36,13 @@ precmd() {
     #PROMPT="$(get-venv)%F{12}%n%F{15}@%m %F{12}$(dir_abbrev $PWD)%F{15}>%f "
     PROMPT="$(python3 ~/.zsh/scripts/prompt.py "$PWD")"
 }
+preexec_timestamp() {
+    local ts
+    strftime -s ts '%H:%M:%S' $EPOCHSECONDS
+    print -r -- $'\e[1;38;2;89;88;151m'"$ts"$'\e[0m'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec preexec_timestamp
 
 # bindings
 bindkey "^[[H" beginning-of-line

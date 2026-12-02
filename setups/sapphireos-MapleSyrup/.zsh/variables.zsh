@@ -1,5 +1,6 @@
 export EDITOR=nvim
 export TERMINAL=kitty
+export COLUMNS
 
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=1000

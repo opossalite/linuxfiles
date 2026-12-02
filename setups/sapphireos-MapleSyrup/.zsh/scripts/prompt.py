@@ -1,7 +1,6 @@
 import os
 import sys
 import getpass
-from datetime import datetime
 
 ESC = "\x1b"
 
@@ -60,24 +59,40 @@ def in_distrobox():
 def shorten(s):
     return s[:2] if s.startswith(".") else s[:1]
 
-def dir_abbrev(path):
-    parts = path.split("/")[1:]
+def home_candidates():
+    """Every way the home directory might be spelled (Silverblue: /home -> /var/home)."""
     user = getpass.getuser()
-    if len(parts) > 1 and parts[0] == "home" and parts[1] == user:
-        parts.pop(0)
-        parts[0] = "~"
+    cands = set()
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    if home:
+        cands.add(home.rstrip("/"))
+        cands.add(os.path.realpath(home).rstrip("/"))
+    cands.add(f"/home/{user}")
+    cands.add(f"/var/home/{user}")
+    cands.discard("")
+    # longest first so the most specific match wins
+    return sorted(cands, key=len, reverse=True)
 
-    if parts and parts[0] == "~":
-        new = "~"
-        parts.pop(0)
-    else:
-        new = ""
+def dir_abbrev(path):
+    path = path.rstrip("/") or "/"
+    prefix = ""
 
+    for h in home_candidates():
+        if path == h or path.startswith(h + "/"):
+            prefix = "~"
+            path = path[len(h):]
+            break
+
+    parts = [p for p in path.split("/") if p]
+
+    if not parts:
+        return prefix or "/"
+
+    new = prefix
     for p in parts[:-1]:
         new += "/" + shorten(p)
-    if parts:
-        new += "/" + parts[-1]
-    return new or "/"
+    new += "/" + parts[-1]
+    return new
 
 # ---------- build prompt ----------
 
@@ -92,9 +107,6 @@ def main():
         pal = PURPLE
 
     out = ""
-
-    # timestamp (when the prompt was drawn)
-    out += c(pal[5]) + datetime.now().strftime("%H:%M:%S") + " "
 
     # venv
     venv = os.environ.get("VIRTUAL_ENV")

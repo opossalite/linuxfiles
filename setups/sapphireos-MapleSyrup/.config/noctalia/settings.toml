@@ -1,4 +1,4 @@
-config_version = 14
+config_version = 20
 
 [bar.default]
 center = [ "Niri-Workspace-Up", "Niri-Workspace-Down", "ribbon", "Niri-New-Workspace" ]
@@ -200,19 +200,19 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "gtk3", "gtk4", "kitty", "qt" ]
+    builtin_ids = [ "gtk3", "gtk4", "kitty", "luciole", "qt" ]
 
 [wallpaper]
-directory = "/home/mossifer/gits/linuxfiles/images/wallpapers"
+directory = "/var/home/pancake/Projects/linuxfiles/images/wallpapers"
 
     [wallpaper.default]
-    path = "/home/mossifer/gits/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
     [wallpaper.last]
-    path = "/home/mossifer/gits/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/mossifer/gits/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
 [weather]
 unit = "imperial"
