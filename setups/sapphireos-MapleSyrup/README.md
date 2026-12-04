@@ -58,18 +58,17 @@ rustup default stable
 And then install AUR packages:
 
 ```
-paru -S luciole-git
+paru -S <none right now>
 ```
 
 Then export:
 
 ```
-distrobox-export --app "Luciole"
-distrobox-export --app "Luciole File Chooser"
 distrobox-export -b $(which cargo)
 distrobox-export -b $(which lolcat)
 distrobox-export -b $(which rustup)
 distrobox-export -b $(which yazi)
+distrobox-export -b $(which ya)
 ```
 
 ## To-Do
