@@ -1,9 +1,9 @@
 config_version = 20
 
 [bar.default]
-center = [ "Niri-Workspace-Up", "Niri-Workspace-Down", "ribbon", "Niri-New-Workspace" ]
+center = [ "Umbriel-Workspace-Up", "Umbriel-Workspace-Down", "ribbon", "Umbriel-New-Workspace" ]
 end = [ "group:g3", "group:g1", "group:g2", "clock", "notifications", "session" ]
-start = [ "launcher", "widget", "workspaces", "tray" ]
+start = [ "launcher", "workspaces", "tray" ]
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -141,6 +141,9 @@ enabled = [ "oldirtty/color_picker", "luochen1990/niri-ribbon" ]
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 telemetry_enabled = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
     [shell.panel]
     open_near_click_control_center = true
@@ -200,7 +203,7 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "kitty", "luciole", "qt" ]
+    builtin_ids = [ "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel" ]
 
 [wallpaper]
 directory = "/var/home/pancake/Projects/linuxfiles/images/wallpapers"
@@ -217,26 +220,26 @@ directory = "/var/home/pancake/Projects/linuxfiles/images/wallpapers"
 [weather]
 unit = "imperial"
 
-[widget.Niri-New-Workspace]
+[widget.Umbriel-New-Workspace]
 glyph = "plus"
 type = "custom_button"
 
-    [widget.Niri-New-Workspace.actions]
-    left = "exec ~/.config/niri/scripts/insert-workspace.py"
+    [widget.Umbriel-New-Workspace.actions]
+    left = "exec ~/.config/umbriel/scripts/insert-workspace.py"
 
-[widget.Niri-Workspace-Down]
+[widget.Umbriel-Workspace-Down]
 glyph = "chevron-down"
 type = "custom_button"
 
-    [widget.Niri-Workspace-Down.actions]
-    left = "exec niri msg action move-workspace-down"
+    [widget.Umbriel-Workspace-Down.actions]
+    left = "exec umbriel msg workspace-move-down"
 
-[widget.Niri-Workspace-Up]
+[widget.Umbriel-Workspace-Up]
 glyph = "chevron-up"
 type = "custom_button"
 
-    [widget.Niri-Workspace-Up.actions]
-    left = "exec niri msg action move-workspace-up"
+    [widget.Umbriel-Workspace-Up.actions]
+    left = "exec umbriel msg workspace-move-up"
 
 [widget.input_volume]
 show_label = false
