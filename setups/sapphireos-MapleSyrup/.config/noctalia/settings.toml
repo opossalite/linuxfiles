@@ -206,16 +206,16 @@ wallpaper_scheme = "m3-content"
     builtin_ids = [ "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel" ]
 
 [wallpaper]
-directory = "/var/home/pancake/Projects/linuxfiles/images/wallpapers"
+directory = "~/Projects/linuxfiles/images/wallpapers"
 
     [wallpaper.default]
-    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "~/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
     [wallpaper.last]
-    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "~/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/var/home/pancake/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
+    path = "~/Projects/linuxfiles/images/wallpapers/barred_owl_5-27-2025_4k_background.jpg"
 
 [weather]
 unit = "imperial"

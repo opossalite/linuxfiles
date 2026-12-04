@@ -1,0 +1,15 @@
+[Default Applications]
+inode/directory=dev.noctalia.luciole.desktop
+text/markdown=nvim.desktop
+image/webp=org.gnome.Loupe.desktop
+image/png=org.gnome.Loupe.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/svg+xml=org.inkscape.Inkscape.desktop
+
+[Added Associations]
+inode/directory=dev.noctalia.luciole.desktop
+text/markdown=nvim.desktop;
+image/webp=org.gnome.Loupe.desktop;
+image/png=org.gnome.Loupe.desktop;
+image/jpeg=org.gnome.Loupe.desktop;
+image/svg+xml=org.inkscape.Inkscape.desktop;
