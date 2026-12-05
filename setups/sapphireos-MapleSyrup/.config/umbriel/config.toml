@@ -173,6 +173,7 @@ radius = 3
 # [input]
 #
 [input.keyboard]
+layout = "us,es,de"
 repeat_delay = 330
 repeat_rate = 25
 numlock_toggle = true

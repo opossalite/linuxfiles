@@ -2,7 +2,7 @@ config_version = 20
 
 [bar.default]
 center = [ "Umbriel-Workspace-Up", "Umbriel-Workspace-Down", "ribbon", "Umbriel-New-Workspace" ]
-end = [ "group:g3", "group:g1", "group:g2", "clock", "notifications", "session" ]
+end = [ "group:g3", "group:g1", "group:g2", "keyboard_layout", "clock", "notifications", "session" ]
 start = [ "launcher", "workspaces", "tray" ]
 
     [[bar.default.capsule_group]]
