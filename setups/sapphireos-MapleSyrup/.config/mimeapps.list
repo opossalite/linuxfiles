@@ -1,4 +1,5 @@
 [Default Applications]
+application/json=nvim.desktop
 audio/flac=org.atheme.audacious.desktop
 audio/mp4=org.atheme.audacious.desktop
 audio/mpeg=org.atheme.audacious.desktop
@@ -12,6 +13,7 @@ inode/directory=dev.noctalia.luciole.desktop
 text/markdown=nvim.desktop
 
 [Added Associations]
+application/json=nvim.desktop
 audio/flac=org.atheme.audacious.desktop
 audio/mp4=org.atheme.audacious.desktop
 audio/mpeg=org.atheme.audacious.desktop

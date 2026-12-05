@@ -64,6 +64,7 @@ export PATH="$HOME/gits/llama.cpp/build/bin:$PATH"
 #echo "You're on NixOS, bitch!" | cowsay
 #echo ""
 
+# initialize zsh
 eval "$(zoxide init zsh)"
 
 python3 ~/.zsh/scripts/cowsay-logo.py

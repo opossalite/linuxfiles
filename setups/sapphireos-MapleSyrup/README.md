@@ -9,7 +9,11 @@ Edit `/var/lib/noctalia-greeter/greeter.toml` with sudo privileges and add:
 scale = 1
 ```
 
-## Fix Flatpak symlink access
+## Fix Flatpak issues
+
+### Symlink access
+
+Flatpaks have issues accessing symlinks, so the location needs to be added.
 
 For terminal only, do this (adjusting to your repository location):
 
@@ -25,6 +29,17 @@ If you prefer Flatseal, go to <APP> >> Filesystem >> Other files, and add this f
 
 or your respective location for this git repository.
 This'll give it access to the config files it needs.
+
+### Drag n Drop
+
+This is quite an insecure way of solving this, but I don't care.
+
+Add drag n drop functionality to Discord and Firefox:
+
+```
+flatpak override --user --filesystem=home --filesystem=/run/media com.discordapp.Discord
+flatpak override --user --filesystem=home --filesystem=/run/media org.mozilla.firefox
+```
 
 ## Set up OpenSUSE box
 
@@ -97,6 +112,26 @@ distrobox-export -b $(which yazi)
 distrobox-export -b $(which ya)
 ```
 
+## Get FL Studio working
+
+Based on: https://github.com/Torbuntu/fl-studio-linux-setup
+
+In Bottles:
+1. Preferences >> General >> Advanced, enable pre-release versions
+2. Preferences >> Runners, install kron4ek-wine 11.21 or newer
+3. Preferences >> DLL Components, install DXVK and VKD3D if not already
+4. Create a bottle (top left button) with Kron4ek
+5. Once created, open its Settings >> Options >> Dependencies, select `allfonts`
+6. Settings >> Options >> Settings >> Compatibility, Windows Version 11
+7. Place the msgothic.tcc (contained in the documents/ in this repo) at `C:/windows/Fonts`
+8. Run the FL Studio executable, skipping the 64-bit FL and FL Cloud plugins
+9. Restart Bottles and run again if it won't start after its installation process
+10. After running FL, Settings >> MIDI Settings, disable all PipeWire entries labeled FAIL
+11. Optional: Three dots next to FL64, Add Desktop Entry (name it FL Studio)
+12. Sign in with credentials instead of web (there's a little tab switcher)
+13. Optional: Use Flatseal to add xdg-music filesystem entry plus others to Bottles
+
+
 ## |OPTIONAL| Set Noctalia Greeter theme
 
 If you want to sync your Noctalia Greeter theme, run this once (I don't):
@@ -117,5 +152,5 @@ Needed flatpaks:
 - file usage analyzer: org.gnome.baobab
 - obs: com.obsproject.Studio
 - iso flashing: io.gitlab.adhami3310.Impression
-- wine or bottles: 
+- wine or bottles: com.usebottles.bottles
 

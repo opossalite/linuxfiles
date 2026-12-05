@@ -1,7 +1,7 @@
 {
   "version": 2,
   "dark": {
-    "primary": "#b8bb26",
+    "primary": "#fe8019",
     "on_primary": "#282828",
     "secondary": "#fabd2f",
     "on_secondary": "#282828",
@@ -47,7 +47,7 @@
     }
   },
   "light": {
-    "primary": "#98971a",
+    "primary": "#d65d0e",
     "on_primary": "#fbf1c7",
     "secondary": "#d79921",
     "on_secondary": "#fbf1c7",

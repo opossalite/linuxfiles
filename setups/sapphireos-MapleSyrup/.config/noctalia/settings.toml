@@ -198,8 +198,9 @@ umbriel_overview_type_to_launch_enabled = true
 [theme]
 builtin = "Gruvbox"
 community_palette = "Oxocarbon"
+custom_palette = "gruvbox-custom"
 mode = "dark"
-source = "builtin"
+source = "custom"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]

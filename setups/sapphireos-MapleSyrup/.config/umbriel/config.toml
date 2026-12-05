@@ -24,6 +24,8 @@ files = ["noctalia.toml"]
 #
 [general]
 autostart = [
+    "distrobox enter emerald -- true",
+    "distrobox enter diamond -- true",
     "noctalia",
     "flatpak run com.nextcloud.desktopclient.nextcloud --background",
     "flatpak run com.github.wwmm.easyeffects --service-mode --hide-window",
