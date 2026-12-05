@@ -33,13 +33,12 @@ This box will handle stable packages that don't need to be bleeding edge.
 Create a new OpenSUSE distrobox, and install these:
 
 ```
-sudo zypper in bat cmatrix cowsay duf git htop neovim no-more-secrets nodejs npm ouch python3 stow trash-cli zoxide
+sudo zypper in cmatrix cowsay duf git htop neovim no-more-secrets nodejs npm ouch python3 stow trash-cli zoxide
 ```
 
 Then export them:
 
 ```
-distrobox-export -b $(which bat)
 distrobox-export -b $(which cmatrix)
 distrobox-export -b $(which cowsay)
 distrobox-export -b $(which duf)
@@ -77,7 +76,7 @@ makepkg -si
 Then install these pacman packages:
 
 ```
-sudo pacman -S --needed fastfetch neovim python base-devel rustup yazi
+sudo pacman -S --needed bat fastfetch neovim python base-devel rustup yazi
 rustup default stable
 ```
 
@@ -90,6 +89,7 @@ paru -S <none right now>
 Then export:
 
 ```
+distrobox-export -b $(which bat)
 distrobox-export -b $(which cargo)
 distrobox-export -b $(which lolcat)
 distrobox-export -b $(which rustup)
@@ -114,5 +114,8 @@ Needed packages:
 - satty??? maybe find an alternative
 
 Needed flatpaks:
-- File usage analyzer
+- file usage analyzer: org.gnome.baobab
+- obs: com.obsproject.Studio
+- iso flashing: io.gitlab.adhami3310.Impression
+- wine or bottles: 
 

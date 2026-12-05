@@ -232,6 +232,8 @@ follows_mouse_max_scroll = 0.4
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Mod+Comma" = { action = "spawn noctalia msg nightlight-enable" }
+"Mod+Period" = { action = "spawn noctalia msg nightlight-disable" }
 
 # Focus and movement
 "Mod+H" = "window-focus-left"

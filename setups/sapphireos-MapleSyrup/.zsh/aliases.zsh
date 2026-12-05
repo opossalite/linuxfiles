@@ -6,6 +6,9 @@ alias ll='ls -lh --color=auto'
 # reduce mistakes
 alias cp='cp -i'
 
+# bat no paging
+alias bat="bat --paging=never"
+
 # git stuff
 alias gitconfigp="git config user.name opossalite && git config user.email werbird10@gmail.com"
 alias gitconfigw="git config user.name nbalcarc && git config user.email nathan.balcarcel@gmail.com"
