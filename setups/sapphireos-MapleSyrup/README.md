@@ -1,5 +1,31 @@
 # SapphireOS
 
+## Fix greeter scaling
+
+Edit `/var/lib/noctalia-greeter/greeter.toml` with sudo privileges and add:
+
+```
+[output]
+scale = 1
+```
+
+## Fix Flatpak symlink access
+
+For terminal only, do this (adjusting to your repository location):
+
+```
+flatpak override --user --filesystem=/var/home/pancake/Projects/linuxfiles com.github.wwmm.easyeffects
+```
+
+If you prefer Flatseal, go to <APP> >> Filesystem >> Other files, and add this for each app:
+
+```
+/var/home/pancake/Projects/linuxfiles
+```
+
+or your respective location for this git repository.
+This'll give it access to the config files it needs.
+
 ## Set up OpenSUSE box
 
 This box will handle stable packages that don't need to be bleeding edge.
