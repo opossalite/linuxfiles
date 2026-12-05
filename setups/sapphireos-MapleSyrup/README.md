@@ -9,6 +9,14 @@ Edit `/var/lib/noctalia-greeter/greeter.toml` with sudo privileges and add:
 scale = 1
 ```
 
+## Set icon theme
+
+Just run this, and there's a little script inside the theme too to change the folder colors.
+
+```
+gsettings set org.gnome.desktop.interface icon-theme 'Gruvbox-Plus-Dark'
+```
+
 ## Fix Flatpak issues
 
 ### Symlink access
