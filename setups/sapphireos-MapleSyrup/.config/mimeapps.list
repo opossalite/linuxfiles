@@ -1,15 +1,25 @@
 [Default Applications]
-inode/directory=dev.noctalia.luciole.desktop
-text/markdown=nvim.desktop
+audio/flac=org.atheme.audacious.desktop
+audio/mp4=org.atheme.audacious.desktop
+audio/mpeg=org.atheme.audacious.desktop
+audio/x-wavpack=org.atheme.audacious.desktop
+audio/vnd.wave=org.atheme.audacious.desktop
 image/webp=org.gnome.Loupe.desktop
 image/png=org.gnome.Loupe.desktop
 image/jpeg=org.gnome.Loupe.desktop
 image/svg+xml=org.inkscape.Inkscape.desktop
+inode/directory=dev.noctalia.luciole.desktop
+text/markdown=nvim.desktop
 
 [Added Associations]
+audio/flac=org.atheme.audacious.desktop
+audio/mp4=org.atheme.audacious.desktop
+audio/mpeg=org.atheme.audacious.desktop
+audio/x-wavpack=org.atheme.audacious.desktop
+audio/vnd.wave=org.atheme.audacious.desktop
+image/webp=org.gnome.Loupe.desktop
+image/png=org.gnome.Loupe.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/svg+xml=org.inkscape.Inkscape.desktop
 inode/directory=dev.noctalia.luciole.desktop
-text/markdown=nvim.desktop;
-image/webp=org.gnome.Loupe.desktop;
-image/png=org.gnome.Loupe.desktop;
-image/jpeg=org.gnome.Loupe.desktop;
-image/svg+xml=org.inkscape.Inkscape.desktop;
+text/markdown=nvim.desktop

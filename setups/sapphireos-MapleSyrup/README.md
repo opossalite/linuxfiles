@@ -71,13 +71,21 @@ distrobox-export -b $(which yazi)
 distrobox-export -b $(which ya)
 ```
 
+## |OPTIONAL| Set Noctalia Greeter theme
+
+If you want to sync your Noctalia Greeter theme, run this once (I don't):
+
+```
+sudo noctalia-greeter-apply-appearance --setup-system
+```
+
 ## To-Do
 
 Needed packages:
+- consider removing yazi and ouch
 - fix lolcat (doesn't work properly outside of box right now)
 - pipes.sh
-- satty
-- consider gcc and g++ on arch or exporting from it if already installed
+- satty??? maybe find an alternative
 
 Needed flatpaks:
 - File usage analyzer
