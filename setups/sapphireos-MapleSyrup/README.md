@@ -151,14 +151,12 @@ sudo noctalia-greeter-apply-appearance --setup-system
 ## To-Do
 
 Needed packages:
+
 - consider removing yazi and ouch
 - fix lolcat (doesn't work properly outside of box right now)
 - pipes.sh
-- satty??? maybe find an alternative
 
 Needed flatpaks:
-- file usage analyzer: org.gnome.baobab
-- obs: com.obsproject.Studio
-- iso flashing: io.gitlab.adhami3310.Impression
-- wine or bottles: com.usebottles.bottles
+
+- none
 

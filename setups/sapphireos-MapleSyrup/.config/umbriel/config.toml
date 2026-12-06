@@ -289,6 +289,10 @@ follows_mouse_max_scroll = 0.4
 #"Mod+Ctrl+P" = { action = "window-restore-from-scratchpad scratch", repeat = false }
 #"Mod+Tab" = "scratchpad-focus-next scratch"
 
+# Screenshot
+"Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
+"Print" = "spawn noctalia msg screenshot-region"
+
 # ==============================================================================
 # Layout
 # New scrolling-layout windows start at half the output width. Without this

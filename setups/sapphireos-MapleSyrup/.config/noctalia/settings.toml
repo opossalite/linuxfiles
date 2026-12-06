@@ -149,9 +149,12 @@ umbriel_overview_type_to_launch_enabled = true
     open_near_click_control_center = true
 
     [shell.screenshot]
-    pipe_command = "satty --initial-tool brush -f -"
-    pipe_to_command = true
-    save_to_file = false
+    annotate = true
+    directory = "~/Pictures/Screenshots"
+    pipe_to_command = false
+    remember_last_region = true
+    skip_annotate_on_copy_save = true
+
 
     [[shell.session.actions]]
     action = "lock"
