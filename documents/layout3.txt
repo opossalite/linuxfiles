@@ -105,7 +105,7 @@
 [home]>[null]
 [pgup]>[null]
 * --- left hand unchanged (same as base) ---
-[tab]>[hyph][t&h150][fn1s]
+[tab]>[fn1s]
 [q]>[q]
 [w]>[w]
 [e]>[e]
@@ -191,7 +191,7 @@
 [i]>[i]
 [o]>[o]
 [p]>[p]
-[bsls]>[eql][t&h150][fn2s]
+[bsls]>[fn2s]
 [h]>[h]
 [j]>[j]
 [k]>[k]
@@ -310,7 +310,7 @@
 * --- thumbs ---
 [bspc]>[lwin]
 [del]>[esc][t&h150][lctr]
-[end]>[spc][t&h150][fn3s]
+[end]>[fn3s]
 [pgdn]>[del][t&h150][lalt]
 [ent]>[ent]
 [spc]>[0]
