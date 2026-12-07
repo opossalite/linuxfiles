@@ -1,5 +1,6 @@
 [Default Applications]
 application/json=nvim.desktop
+application/x-sh=nvim.desktop
 audio/flac=org.atheme.audacious.desktop
 audio/mp4=org.atheme.audacious.desktop
 audio/mpeg=org.atheme.audacious.desktop
@@ -11,9 +12,12 @@ image/jpeg=org.gnome.Loupe.desktop
 image/svg+xml=org.inkscape.Inkscape.desktop
 inode/directory=dev.noctalia.luciole.desktop
 text/markdown=nvim.desktop
+x-scheme-handler/http=umbriel-open-url.desktop
+x-scheme-handler/https=umbriel-open-url.desktop
 
 [Added Associations]
 application/json=nvim.desktop
+application/x-sh=nvim.desktop
 audio/flac=org.atheme.audacious.desktop
 audio/mp4=org.atheme.audacious.desktop
 audio/mpeg=org.atheme.audacious.desktop
@@ -25,3 +29,5 @@ image/jpeg=org.gnome.Loupe.desktop
 image/svg+xml=org.inkscape.Inkscape.desktop
 inode/directory=dev.noctalia.luciole.desktop
 text/markdown=nvim.desktop
+x-scheme-handler/http=umbriel-open-url.desktop
+x-scheme-handler/https=umbriel-open-url.desktop

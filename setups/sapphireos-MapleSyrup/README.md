@@ -158,5 +158,5 @@ Needed packages:
 
 Needed flatpaks:
 
-- none
+- org.kde.kid3
 
