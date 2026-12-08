@@ -150,6 +150,38 @@ tailscale login
 
 Then log into nextcloud.
 
+## Fix Flatpak issues
+
+### Symlink access
+
+Flatpaks have issues accessing symlinks, so the end location needs to be added.
+
+For terminal only, do this (ADJUST to your repository location AND to your user's name):
+
+```
+flatpak override --user --filesystem=/var/home/pancake/Projects/linuxfiles com.github.wwmm.easyeffects
+```
+
+If you prefer Flatseal, go to <APP> >> Filesystem >> Other files, and add this for each app:
+
+```
+/var/home/pancake/Projects/linuxfiles
+```
+
+or your respective location for this git repository.
+This'll give it access to the config files it needs.
+
+### Drag n Drop
+
+This is quite an insecure way of solving this, but I don't care.
+
+Add drag n drop functionality to Discord and Firefox:
+
+```
+flatpak override --user --filesystem=home --filesystem=/run/media com.discordapp.Discord
+flatpak override --user --filesystem=home --filesystem=/run/media org.mozilla.firefox
+```
+
 ## Post setup
 
 Now let's just make the desktop a little more usable.
@@ -203,37 +235,6 @@ scale = 1
 ```
 
 
-## Fix Flatpak issues
-
-### Symlink access
-
-Flatpaks have issues accessing symlinks, so the location needs to be added.
-
-For terminal only, do this (adjusting to your repository location):
-
-```
-flatpak override --user --filesystem=/var/home/pancake/Projects/linuxfiles com.github.wwmm.easyeffects
-```
-
-If you prefer Flatseal, go to <APP> >> Filesystem >> Other files, and add this for each app:
-
-```
-/var/home/pancake/Projects/linuxfiles
-```
-
-or your respective location for this git repository.
-This'll give it access to the config files it needs.
-
-### Drag n Drop
-
-This is quite an insecure way of solving this, but I don't care.
-
-Add drag n drop functionality to Discord and Firefox:
-
-```
-flatpak override --user --filesystem=home --filesystem=/run/media com.discordapp.Discord
-flatpak override --user --filesystem=home --filesystem=/run/media org.mozilla.firefox
-```
 
 
 ## Get FL Studio working
