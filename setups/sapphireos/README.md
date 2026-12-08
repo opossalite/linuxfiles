@@ -56,17 +56,19 @@ This box will handle stable packages that don't need to be bleeding edge.
 Create a new OpenSUSE distrobox, and install these:
 
 ```
-sudo zypper in cmatrix cowsay duf git htop neovim no-more-secrets nodejs npm ouch python3 stow trash-cli zoxide
+sudo zypper in cmatrix cowsay duf git htop mpv neovim no-more-secrets nodejs npm ouch python3 stow trash-cli zoxide
 ```
 
 Then export them:
 
 ```
+distrobox-export --app "mpv"
 distrobox-export -b $(which cmatrix)
 distrobox-export -b $(which cowsay)
 distrobox-export -b $(which duf)
 distrobox-export -b $(which fzf)
 distrobox-export -b $(which htop)
+distrobox-export -b $(which mpv)
 distrobox-export -b $(which nms)
 distrobox-export -b $(which node)
 distrobox-export -b $(which npm)

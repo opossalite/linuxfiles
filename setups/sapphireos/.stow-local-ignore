@@ -1,0 +1,11 @@
+# A local ignore file replaces stow's built-in defaults, so restate the useful ones
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+\.stow-local-ignore
+
+# Anything at the package root that isn't a dotfile is repo tooling, not $HOME content.
+# Covers README.md, old/, *.sh, distrobox.ini, and future scripts too.
+^/[^.].*
